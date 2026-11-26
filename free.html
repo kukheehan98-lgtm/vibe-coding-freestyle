@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바이브 코딩 5단계 프롬프트 빌더 (자유 창작 앱)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #f5f3ff;
+      color: #1e1b4b;
+      overflow-x: hidden;
+    }
+    /* 선택된 칩 버튼 스타일 */
+    .option-chip {
+      transition: all 0.18s ease;
+    }
+    .option-chip.active {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- 상단 고정 헤더 -->
+  <header class="bg-white/95 backdrop-blur border-b border-purple-200 sticky top-0 z-30">
+    <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold mb-1">
+          VIBE CODING CREATOR
+        </span>
+        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+          🚀 나만의 미니 앱 자유 창작 프롬프트 빌더
+        </h1>
+      </div>
+      <button type="button" onclick="resetAll()" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 active:scale-95 transition">
+        초기화
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- 상단 안내 배너 -->
+    <div class="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+      <p class="text-sm sm:text-base font-extrabold leading-snug">
+        💡 만들고 싶은 앱 아이디어를 5단계로 설계해 보세요!
+      </p>
+      <p class="text-xs sm:text-sm text-purple-100 mt-1">
+        추천 스타터 주제를 고르거나 직접 아이디어를 적으면, 제미나이가 한 번에 이해하는 설계 프롬프트가 완성됩니다.
+      </p>
+    </div>
+
+    <!-- [1단계] 목표 및 앱 아이디어 정하기 -->
+    <section class="bg-white rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-violet-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">목표 정하기: 어떤 미니 앱을 만들까요?</h2>
+      </div>
+
+      <!-- 인기 자유 주제 스타터 칩 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="step1-options">
+        <button type="button" onclick="selectIdea('25분 뽀모도로 집중 타이머', '25분 공부 집중 시간과 5분 휴식 시간을 카운트다운하고, 시간이 끝나면 알림을 띄워주는 공부 도우미 앱', this)"
+                class="option-chip active p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          ⏱️ 집중용 뽀모도로 공부 타이머
+        </button>
+        <button type="button" onclick="selectIdea('오늘의 타로 & 칭찬 자판기', '카드를 터치해 뒤집으면 오늘의 학교생활 운세와 기분 좋아지는 랜덤 응원 메시지를 뽑아주는 힐링 앱', this)"
+                class="option-chip p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🔮 오늘의 타로 & 칭찬 자판기
+        </button>
+        <button type="button" onclick="selectIdea('프로게이머 광속 반응속도 테스트', '빨간색 대기 화면이 초록색으로 바뀌는 순간 터치해 0.001초 단위로 반사신경 순발력을 측정하는 배틀 게임', this)"
+                class="option-chip p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          ⚡ 프로게이머 광속 반응속도 테스트
+        </button>
+        <button type="button" onclick="selectIdea('우리 반 상식 & 넌센스 OX 퀴즈', '5개의 재미있는 퀴즈 문제를 하나씩 풀고 최종 점수와 등급을 확인하는 미니 퀴즈 쇼 앱', this)"
+                class="option-chip p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🎮 우리 반 미니 퀴즈 / OX 서바이벌
+        </button>
+        <button type="button" onclick="selectIdea('', '', this)"
+                class="option-chip sm:col-span-2 p-3.5 rounded-xl border border-dashed border-violet-300 text-sm font-bold text-left text-violet-700">
+          ✏️ 완전 자유 주제 (아래 입력칸에 내 아이디어 직접 적기)
+        </button>
+      </div>
+
+      <!-- 직접 수정 가능한 앱 제목 & 핵심 기능 설명 -->
+      <div class="space-y-3 pt-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">앱 제목 (직접 수정 가능)</label>
+          <input type="text" id="appTitle" value="25분 뽀모도로 집중 타이머" placeholder="예: 우리 반 자리 바꾸기 추첨기" oninput="updatePrompt()"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-violet-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이 앱의 핵심 기능 1줄 설명 (직접 수정 가능)</label>
+          <input type="text" id="appDesc" value="25분 공부 집중 시간과 5분 휴식 시간을 카운트다운하고, 시간이 끝나면 알림을 띄워주는 공부 도우미 앱" placeholder="예: 학생 번호를 입력하면 짝꿍을 랜덤으로 매칭해주는 앱" oninput="updatePrompt()"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-violet-500" />
+        </div>
+      </div>
+    </section>
+
+    <!-- [2단계] 화면 동작 및 인터랙션 고르기 -->
+    <section class="bg-white rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-violet-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">동작 그리기: 화면에서 어떤 기능이 작동할까요?</h2>
+      </div>
+      <p class="text-xs text-slate-500">원하는 동작을 모두 터치해서 선택하세요 (복수 선택 가능)</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="step2-options">
+        <button type="button" onclick="toggleFeature(this, '메인 버튼을 누르면 화면의 숫자, 카드, 또는 결과 메시지가 부드러운 애니메이션과 함께 즉시 바뀌도록 만들어줘.')"
+                class="option-chip active p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          👆 버튼 클릭 시 즉시 결과 변화
+        </button>
+        <button type="button" onclick="toggleFeature(this, '사용자가 직접 글자나 숫자 항목을 입력해서 추가하거나 수정할 수 있는 입력창을 넣어줘.')"
+                class="option-chip p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          ✍️ 사용자가 직접 내용 입력·추가
+        </button>
+        <button type="button" onclick="toggleFeature(this, '미션 성공이나 최종 결과가 나올 때 화면에 화려한 폭죽(컨페티) 효과와 축하 문구가 뜨게 해줘.')"
+                class="option-chip active p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🎉 성공 시 폭죽 & 축하 메시지
+        </button>
+        <button type="button" onclick="toggleFeature(this, '외부 오디오 파일 URL 없이 브라우저 내장 Web Audio API(또는 Tone.js)를 사용해 버튼 클릭음과 완료 효과음이 나게 해줘.')"
+                class="option-chip p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🔊 경쾌한 버튼·완료 효과음 내장
+        </button>
+        <button type="button" onclick="toggleFeature(this, '사용자의 최고 기록이나 누적 횟수를 화면 한쪽에 깔끔하게 표시해 주는 스코어보드를 넣어줘.')"
+                class="option-chip sm:col-span-2 p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🏆 최고 기록 / 누적 횟수 스코어보드 표시
+        </button>
+      </div>
+    </section>
+
+    <!-- [3단계] 디자인 스타일 정하기 (8종) -->
+    <section class="bg-white rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-violet-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">스타일 정하기: 어떤 분위기로 만들까요? (8종)</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="step3-options">
+        <button type="button" onclick="selectStyle('어두운 배경에 형광 블루와 핑크 네온 불빛 포인트를 준 신나는 오락실 아케이드 스타일', this)"
+                class="option-chip active p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          🕹️ 네온 아케이드 다크
+        </button>
+        <button type="button" onclick="selectStyle('선명한 노란색과 빨간색을 포인트로 사용해 에너지를 돋우는 활기찬 비비드 팝 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          🍔 비비드 팝 스타일
+        </button>
+        <button type="button" onclick="selectStyle('부드러운 크림색 배경에 딸기우유 핑크 톤의 둥근 카드 UI를 사용한 귀여운 파스텔 감성 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          🍓 파스텔 감성 카페
+        </button>
+        <button type="button" onclick="selectStyle('깨끗한 흰색 배경과 시원한 블루 포인트를 사용한 깔끔하고 직관적인 미니멀 애플 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          ☁️ 미니멀 애플 화이트
+        </button>
+        <button type="button" onclick="selectStyle('고전 오락실 게임기처럼 각진 테두리와 쨍한 원색 컬러를 사용한 레트로 8비트 픽셀 게임 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          👾 레트로 8비트 픽셀
+        </button>
+        <button type="button" onclick="selectStyle('은은한 그라데이션 배경 위에 반투명 유리처럼 비치는 카드를 겹친 세련된 글래스모피즘 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          💎 투명 글래스모피즘
+        </button>
+        <button type="button" onclick="selectStyle('눈이 편안한 민트색과 연두색 톤으로 산뜻하고 상쾌한 느낌을 주는 트렌디한 캐주얼 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          🌿 상큼 민트·그린 에코
+        </button>
+        <button type="button" onclick="selectStyle('깊은 블랙 배경에 고급스러운 골드 컬러 포인트를 준 묵직하고 특별해 보이는 프리미엄 스타일', this)"
+                class="option-chip p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          🖤 블랙 & 골드 럭셔리
+        </button>
+      </div>
+    </section>
+
+    <!-- [4단계] 실패 방지 규칙 정하기 -->
+    <section class="bg-white rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-violet-600 text-white text-xs font-extrabold flex items-center justify-center">4</span>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">규칙 정하기: AI 실수 방지 안전장치</h2>
+      </div>
+      <p class="text-xs text-slate-500">터치해서 켜고 끌 수 있습니다 (모두 켜두는 것을 추천합니다)</p>
+
+      <div class="space-y-2" id="step4-options">
+        <button type="button" onclick="toggleRule(this, '반드시 HTML, CSS, JavaScript가 모두 합쳐진 단일 HTML 파일 코드 한 덩어리로만 출력해줘.')"
+                class="option-chip active w-full p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          ✅ 단일 HTML 파일 하나로만 출력하기 (태블릿 즉시 실행용)
+        </button>
+        <button type="button" onclick="toggleRule(this, '태블릿과 스마트폰 세로 화면에 꽉 차고 버튼이나 글자가 잘리지 않는 반응형 디자인으로 만들어줘.')"
+                class="option-chip active w-full p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          ✅ 태블릿·스마트폰 세로 화면에 딱 맞게 만들기
+        </button>
+        <button type="button" onclick="toggleRule(this, '내가 적지 않은 가짜 후기, 회원가입, 결제, 외부 이미지 링크 같은 불필요한 요소는 절대 지어내지 마.')"
+                class="option-chip active w-full p-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-left">
+          ✅ 가짜 정보·로그인·깨지는 이미지 링크 지어내지 않기
+        </button>
+      </div>
+    </section>
+
+    <!-- [5단계] AI 요청 방식 선택 -->
+    <section class="bg-white rounded-2xl p-5 border border-purple-200/80 shadow-sm space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">5</span>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">AI에게 요청 방식 고르기</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="step5-options">
+        <button type="button" onclick="selectMode('direct', this)"
+                class="option-chip active p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🚀 바로 실행 가능한 코드 짜달라고 하기
+        </button>
+        <button type="button" onclick="selectMode('ask', this)"
+                class="option-chip p-3.5 rounded-xl border border-slate-200 text-sm font-bold text-left">
+          🙋‍♂️ 코드 짜기 전 AI에게 먼저 3가지 질문받기 (고급)
+        </button>
+      </div>
+    </section>
+
+    <!-- 최종 조립된 프롬프트 출력 및 복사 영역 -->
+    <section class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">READY FOR GEMINI</span>
+          <h2 class="text-lg font-extrabold mt-0.5">✨ 완성된 제미나이 입력용 프롬프트</h2>
+        </div>
+        <span id="charCount" class="text-xs text-slate-400 font-mono">0자</span>
+      </div>
+
+      <!-- 조립된 프롬프트 미리보기 -->
+      <textarea id="finalPrompt" rows="11" readonly
+                class="w-full bg-slate-950 text-slate-100 border border-slate-700 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed focus:outline-none resize-none"></textarea>
+
+      <!-- 원클릭 전체 복사 버튼 -->
+      <button type="button" onclick="copyPrompt()" id="copyBtn"
+              class="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-400 hover:to-indigo-500 text-white font-extrabold text-base shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
+        <span>📋 프롬프트 전체 복사하기 (제미나이에 붙여넣기)</span>
+      </button>
+
+      <p class="text-center text-xs text-slate-400">
+        복사 버튼을 누른 뒤 <span class="text-purple-300 font-bold">제미나이(Gemini) 채팅창</span>을 열고 길게 눌러 [붙여넣기] 하세요!
+      </p>
+    </section>
+
+  </main>
+
+  <!-- 복사 완료 알림 토스트 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 bg-emerald-600 text-white px-5 py-3 rounded-full text-sm font-bold shadow-xl transition-all duration-300 z-50 whitespace-nowrap">
+    ✅ 복사 완료! 이제 제미나이에 붙여넣기 하세요!
+  </div>
+
+  <script>
+    // 상태 관리 변수
+    let selectedFeatures = [
+      '메인 버튼을 누르면 화면의 숫자, 카드, 또는 결과 메시지가 부드러운 애니메이션과 함께 즉시 바뀌도록 만들어줘.',
+      '미션 성공이나 최종 결과가 나올 때 화면에 화려한 폭죽(컨페티) 효과와 축하 문구가 뜨게 해줘.'
+    ];
+    let selectedStyle = '어두운 배경에 형광 블루와 핑크 네온 불빛 포인트를 준 신나는 오락실 아케이드 스타일';
+    let selectedRules = [
+      '반드시 HTML, CSS, JavaScript가 모두 합쳐진 단일 HTML 파일 코드 한 덩어리로만 출력해줘.',
+      '태블릿과 스마트폰 세로 화면에 꽉 차고 버튼이나 글자가 잘리지 않는 반응형 디자인으로 만들어줘.',
+      '내가 적지 않은 가짜 후기, 회원가입, 결제, 외부 이미지 링크 같은 불필요한 요소는 절대 지어내지 마.'
+    ];
+    let selectedMode = 'direct';
+
+    // 1단계: 자유 아이디어 프리셋 선택
+    function selectIdea(title, desc, btnEl) {
+      document.querySelectorAll('#step1-options .option-chip').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.getElementById('appTitle').value = title;
+      document.getElementById('appDesc').value = desc;
+      if (!title) {
+        document.getElementById('appTitle').focus();
+      }
+      updatePrompt();
+    }
+
+    // 2단계: 동작 및 인터랙션 다중 토글
+    function toggleFeature(btnEl, text) {
+      btnEl.classList.toggle('active');
+      if (selectedFeatures.includes(text)) {
+        selectedFeatures = selectedFeatures.filter(item => item !== text);
+      } else {
+        selectedFeatures.push(text);
+      }
+      updatePrompt();
+    }
+
+    // 3단계: 디자인 스타일 단일 선택 (8종)
+    function selectStyle(styleDesc, btnEl) {
+      document.querySelectorAll('#step3-options .option-chip').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      selectedStyle = styleDesc;
+      updatePrompt();
+    }
+
+    // 4단계: 제약 조건 다중 토글
+    function toggleRule(btnEl, ruleText) {
+      btnEl.classList.toggle('active');
+      if (selectedRules.includes(ruleText)) {
+        selectedRules = selectedRules.filter(item => item !== ruleText);
+      } else {
+        selectedRules.push(ruleText);
+      }
+      updatePrompt();
+    }
+
+    // 5단계: AI 요청 방식 선택
+    function selectMode(mode, btnEl) {
+      document.querySelectorAll('#step5-options .option-chip').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      selectedMode = mode;
+      updatePrompt();
+    }
+
+    // 실시간 프롬프트 조립 함수
+    function updatePrompt() {
+      const title = document.getElementById('appTitle').value.trim() || '나만의 미니 웹 앱';
+      const desc = document.getElementById('appDesc').value.trim() || '사용자가 버튼을 눌러 쉽고 재미있게 활용할 수 있는 인터랙티브 웹 앱';
+
+      const featuresText = selectedFeatures.length > 0
+        ? selectedFeatures.map((f, i) => `${i + 1}. ${f}`).join('\n')
+        : '1. 사용자가 핵심 버튼을 눌렀을 때 화면에 결과가 직관적으로 나타나게 해줘.';
+
+      const rulesText = selectedRules.length > 0
+        ? selectedRules.map(r => `- ${r}`).join('\n')
+        : '- 단일 HTML 파일 코드로 작성해줘.';
+
+      const endingInstruction = selectedMode === 'direct'
+        ? '위 내용을 모두 반영해서 지금 바로 실행 가능한 전체 코드를 작성해줘.'
+        : '아직 코드는 짜지 말고, 내가 놓친 기능이나 화면 구성에서 더 구체적으로 정해야 할 부분이 있다면 나에게 먼저 3가지만 질문해줘. 내가 답하면 그때 코드를 짜줘.';
+
+      const promptStr = `중학교 3학년 학생들이 재미있게 사용할 '${title}' 미니 웹 앱을 만들어줘.
+
+[1. 목표 및 앱 핵심 아이디어]
+- 앱 제목: ${title}
+- 핵심 기능 설명: ${desc}
+
+[2. 필수 화면 동작 및 재미 요소]
+${featuresText}
+
+[3. 디자인 스타일]
+- ${selectedStyle}
+
+[4. 지켜야 할 규칙]
+${rulesText}
+
+[5. 요청 사항]
+${endingInstruction}`;
+
+      const textarea = document.getElementById('finalPrompt');
+      textarea.value = promptStr;
+      document.getElementById('charCount').textContent = `${promptStr.length}자`;
+    }
+
+    // 클립보드 복사 함수
+    function copyPrompt() {
+      const textarea = document.getElementById('finalPrompt');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(textarea.value).then(showToast);
+        }
+      }
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    // 초기화
+    function resetAll() {
+      location.reload();
+    }
+
+    // 페이지 로드 시 초기 프롬프트 생성
+    updatePrompt();
+  </script>
+</body>
+</html>
